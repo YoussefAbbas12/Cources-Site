@@ -1,8 +1,11 @@
+import { Link } from "react-router-dom"
 
-const Card = ({courseImage , title , desc,instactorImage ,instactorName,price , lessons=10 , students=30 , rate=4 , review}) => {
+const Card = ({id ,courseImage , title , desc,instactorImage ,instactorName,price , lessons=10 , students=30 , rate=4 , review}) => {
   return (
     <div className="card">
-        <img src={courseImage} alt="Course" loading="lazy"/>
+        <Link to={`/course/${id}`}>
+          <img src={courseImage} alt="Course" loading="lazy"/>
+        </Link>
         <div className="course-rate">
             <p><span className="stars">{Array.from({ length: rate }).map((_,i) => (
               <i key={i} className="fa-solid fa-star"></i>
@@ -22,8 +25,8 @@ const Card = ({courseImage , title , desc,instactorImage ,instactorName,price , 
             <p>By <span>{instactorName}</span></p>
         </div>
         <div className="course-price">
-            <p>${price}.00</p>
-            <a href='#'>Learn more <i className="fa-solid fa-arrow-right"></i></a>
+            <p>{price}.00</p>
+            <Link to={`/course/${id}`}>Learn more <i className="fa-solid fa-arrow-right"></i></Link>
         </div>
     </div>
   )

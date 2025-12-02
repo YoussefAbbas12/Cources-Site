@@ -30,8 +30,8 @@ const NavBar = () => {
             <li><a href="#contact">Contact</a></li>
         </ul>
         <div className="account">
-          <Button text="Login" />
-          <Button text="Sign Up" />
+          <Button className="login" text="Login" />
+          <Button className="sign-up" text="Sign Up" />
         </div>
     </header>
   )

@@ -1,8 +1,9 @@
 import React from 'react'
 
-const Button = ({text}) => {
+const Button = ({className,text}) => {
+  if (!text) return null;
   return (
-    <button className="custom-button">
+    <button className={"custom-button " + (className ? ` ${className}` : '')}>
       {text}
     </button>
   )
